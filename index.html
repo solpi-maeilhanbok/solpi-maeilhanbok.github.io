@@ -1,0 +1,1376 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>매일 한복 · EVERYDAY HANBOK</title>
+  <meta name="description" content="일상에서 입는 한국, 매일 한복. 솔피(SOLPI)의 개인 큐레이션 생활한복 아카이브.">
+  <style>
+  /* Inline cursive signature font for the card back ("- solpi") */
+  @font-face {
+    font-family: "Caveat";
+    font-style: normal;
+    font-weight: 400 700;
+    font-display: swap;
+    src: url("assets/caveat-latin.woff") format("woff");
+  }
+  :root {
+    --paper: #F8F6F0;
+    --ivory: #EFECE3;
+    --ink: #1E242B;        /* 솔피의 서늘한 먹청 기운을 살짝 담은 기본 잉크 */
+    --body: #595750;
+    --muted: #7F7B71;
+    --sage: #526752;
+    --terra: #B26852;
+    --gold: #9A7F55;
+    --line: #D9D3C4;
+    --card-h: 204px;   /* 3줄 추천사 기준 컴팩트 카드 높이 */
+    --serif: "Hahmlet", "Noto Serif KR", "Nanum Myeongjo", "AppleMyungjo", serif;
+    --sans: "Pretendard", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+    --display: "Bodoni Moda", "Cormorant Garamond", "Hahmlet", serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; }
+  [hidden] { display: none !important; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--paper);
+    color: var(--body);
+    font-family: var(--sans);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    word-break: keep-all;
+    overflow-x: hidden;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+  .lang-kr .e { display: none !important; }
+  .lang-en .k { display: none !important; }
+
+  .wrap { max-width: 680px; margin: 0 auto; padding: 0 20px; }
+
+  /* ---------- Header ---------- */
+  .site-head {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(248, 246, 240, 0.94);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  .site-head .wrap {
+    display: flex; align-items: center; justify-content: space-between;
+    min-height: 54px; gap: 10px;
+  }
+  .site-head nav { flex: 1 1 auto; min-width: 0; }
+  .nav {
+    display: flex; gap: 14px; list-style: none; padding: 0;
+    overflow-x: auto; scrollbar-width: none; min-width: 0;
+  }
+  .nav::-webkit-scrollbar { display: none; }
+  .nav a {
+    font-size: 11px; letter-spacing: .12em; font-weight: 600;
+    text-decoration: none; color: var(--ink);
+    padding: 14px 0; display: inline-flex; align-items: center; gap: 4px;
+    white-space: nowrap; min-height: 44px;
+  }
+  .nav a .k { color: var(--muted); font-weight: 500; letter-spacing: .02em; }
+  .nav a:hover { color: var(--sage); }
+
+  .lang {
+    display: inline-flex; border: 1px solid var(--line); border-radius: 999px;
+    overflow: hidden; flex: 0 0 auto;
+  }
+  .lang button {
+    font: inherit; font-size: 11.5px; font-weight: 600; letter-spacing: .06em;
+    min-width: 44px; min-height: 36px; padding: 0 11px;
+    background: transparent; color: var(--body); border: 0; cursor: pointer;
+  }
+  .lang button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+
+  /* ---------- Hero ---------- */
+  .hero { text-align: center; padding: 56px 0 50px; }
+  .knot { display: block; width: 64px; height: 64px; object-fit: contain; mix-blend-mode: multiply; margin: 0 auto 18px; }
+  .slogan { font-size: 15px; color: var(--ink); font-weight: 500; letter-spacing: .02em; }
+  .hero h1 {
+    font-family: var(--serif); font-weight: 700; color: var(--ink);
+    font-size: clamp(44px, 12vw, 60px); line-height: 1.1; letter-spacing: -.01em;
+    margin: 14px 0 12px;
+  }
+  .sub {
+    font-family: var(--display); font-weight: 600;
+    font-size: 13.5px; letter-spacing: .28em; color: var(--sage);
+    text-transform: uppercase;
+  }
+  .byline {
+    font-size: 12px; letter-spacing: .16em; color: var(--muted);
+    text-transform: uppercase; margin-top: 8px;
+  }
+  .byline strong { color: var(--ink); font-weight: 600; }
+  .divider { width: 36px; height: 1px; background: var(--terra); margin: 22px auto; }
+  .intro { font-size: 15px; color: var(--body); max-width: 340px; margin: 0 auto; line-height: 1.65; }
+
+  /* ---------- Sections ---------- */
+  .section { padding: 54px 0 72px; border-top: 1px solid var(--line); }
+  .section[id], .curator[id] { scroll-margin-top: 62px; }
+  .eyebrow {
+    font-family: var(--display); font-size: 13px; font-weight: 600;
+    letter-spacing: .22em; color: var(--gold); text-transform: uppercase;
+  }
+  .section h2 {
+    font-family: var(--serif); font-weight: 700; color: var(--ink);
+    font-size: clamp(26px, 6.8vw, 32px); line-height: 1.25; margin: 10px 0 10px;
+  }
+  .section .lede { font-size: 14.5px; color: var(--body); margin-bottom: 24px; }
+
+  /* ---------- Filters ---------- */
+  .filters { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+  .chip {
+    font: inherit; font-size: 12px; line-height: 1.2;
+    min-height: 36px; padding: 6px 10px; white-space: nowrap;
+    background: transparent; color: var(--body);
+    border: 1px solid var(--line); border-radius: 999px; cursor: pointer;
+    transition: background .15s ease, border-color .15s ease, color .15s ease;
+  }
+  .chip[aria-pressed="true"] {
+    background: var(--sage); border-color: var(--sage); color: var(--paper); font-weight: 500;
+  }
+  .chip:active { transform: scale(0.97); }
+  .count { font-size: 13px; color: var(--muted); margin-bottom: 18px; min-height: 1.5em; }
+
+  .list { display: grid; gap: 16px; }
+  @media (min-width: 720px) {
+    .list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .wrap { max-width: 820px; }
+  }
+
+  /* ---------- Flip Brand Card ---------- */
+  .flip {
+    position: relative; display: grid;
+    perspective: 1400px; cursor: pointer;
+    border-radius: 16px; outline-offset: 4px;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .flip-inner {
+    position: relative; width: 100%; display: grid;
+    transform-style: preserve-3d;
+    transition: transform .72s cubic-bezier(.45, .05, .2, 1);
+  }
+  .flip.is-flipped .flip-inner { transform: rotateY(180deg); }
+
+  /* Both faces share one grid cell, so the card grows to fit the taller face (no clipping) */
+  .face {
+    grid-area: 1 / 1; min-width: 0;
+    backface-visibility: hidden; -webkit-backface-visibility: hidden;
+    border: 1px solid var(--line); border-radius: 16px;
+    background: var(--paper); overflow: hidden;
+  }
+  .front { display: flex; align-items: center; padding: 14px 16px; gap: 16px; }
+  .back {
+    position: relative;
+    transform: rotateY(180deg);
+    background: var(--ivory);
+    display: flex; flex-direction: column; justify-content: space-between;
+    gap: 5px; min-height: var(--card-h);
+    padding: 10px 14px 9px 17px;
+  }
+  .back::before {
+    content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--accent);
+  }
+  .back-top, .back-bottom { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+
+  .back-head { display: flex; flex-wrap: nowrap; align-items: baseline; gap: 8px; min-width: 0; }
+  .back-name {
+    flex: 0 0 auto; margin: 0; white-space: nowrap;
+    font-family: var(--serif); font-weight: 700; color: var(--ink);
+    font-size: 15.5px; line-height: 1.2; letter-spacing: .01em;
+  }
+  .lang-en .back-name { font-family: var(--display); font-size: 14px; letter-spacing: .04em; }
+  .back-intro {
+    flex: 1 1 auto; min-width: 0;
+    font-size: 11px; line-height: 1.35; color: #6C685F; letter-spacing: 0;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .lang-en .back-intro { font-size: 10.5px; }
+  .back-rule { height: 1px; background: var(--line); flex: 0 0 auto; }
+
+  /* Open editorial quote (A-2 minimal signature) */
+  .quote { display: flex; align-items: flex-start; gap: 7px; min-width: 0; }
+  .quote-block { display: inline-block; min-width: 0; max-width: 100%; }
+  .q-mark {
+    flex: 0 0 auto; font-family: var(--display); font-size: 30px; line-height: .8;
+    color: var(--gold); margin-top: -1px; user-select: none; -webkit-user-select: none;
+  }
+  .rev-title {
+    font-family: var(--serif); font-size: 15px; font-weight: 500; color: var(--ink);
+    line-height: 1.3; margin: 0 0 2px;
+  }
+  .rev-body { font-family: var(--serif); font-size: 12.5px; line-height: 1.58; color: var(--body); margin: 0; }
+  .rev-body .k, .rev-body .e { display: block; }
+  .q-line { display: block; }
+  .q-sig {
+    display: inline; white-space: nowrap; margin-left: 0.55em;
+    font-family: "Caveat", Georgia, "Times New Roman", serif;
+    font-style: italic; font-weight: 500;
+    font-size: 14.5px; line-height: 1; letter-spacing: .01em;
+    color: var(--gold);
+  }
+
+  .route {
+    display: flex; flex-wrap: wrap; align-items: baseline; gap: 1px 7px;
+    font-size: 11.5px; line-height: 1.4; color: var(--body); margin: 0;
+  }
+  .route-label { flex: 0 0 auto; font-size: 10.5px; font-weight: 600; letter-spacing: .03em; color: var(--muted); }
+  .lang-en .route-label { font-family: var(--display); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; }
+  .route-val { min-width: 0; }
+
+  .logo {
+    flex: 0 0 auto; width: clamp(82px, 23vw, 98px); align-self: center; aspect-ratio: 1 / 1;
+    background: var(--tint); border-radius: 10px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 7px; padding: 8px; overflow: hidden;
+  }
+  .logo img { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .mark {
+    font-family: var(--serif); font-weight: 700; color: var(--ink);
+    font-size: 25px; line-height: 1.05; letter-spacing: .01em; text-align: center;
+  }
+  .mark.en { font-family: var(--display); font-size: 24px; font-weight: 600; letter-spacing: .05em; }
+  .rule { display: block; width: 22px; height: 1px; background: var(--accent); }
+
+  .info {
+    flex: 1; min-width: 0; height: 100%;
+    display: flex; flex-direction: column; justify-content: space-between;
+    padding: 2px 0;
+  }
+  .badges { display: flex; flex-wrap: wrap; gap: 4px; justify-content: flex-end; min-height: 18px; }
+  .badge {
+    font-size: 10px; line-height: 1; color: var(--body);
+    border: 1px solid var(--gold); padding: 3.5px 6px; border-radius: 4px; white-space: nowrap;
+  }
+  .badge.limited { border-color: var(--terra); color: var(--terra); }
+  .info-main {
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    text-align: center; margin: auto 0; padding: 4px 0; gap: 4px;
+  }
+  .name {
+    font-family: var(--serif); font-weight: 700; color: var(--ink);
+    font-size: 20px; line-height: 1.2; margin: 0;
+  }
+  .name-en {
+    display: block; font-family: var(--display); font-size: 12px; font-weight: 600;
+    letter-spacing: .09em; color: var(--sage); margin-top: 2px;
+  }
+  .tags { margin: 0; font-size: 10.5px; line-height: 1.4; color: var(--muted); }
+  .more {
+    display: flex; align-items: center; justify-content: flex-end; gap: 5px;
+    font-size: 11px; color: var(--gold); font-weight: 600; letter-spacing: .02em;
+  }
+  .turn { width: 14px; height: 14px; flex: 0 0 auto; }
+  .turn svg { width: 100%; height: 100%; display: block; }
+
+  /* ---------- Horizontal Lookbook (04 / SOLPI'S LOOK) ---------- */
+  .look-scroll-hint {
+    font-size: 11.5px; color: var(--muted); margin: -12px 0 12px;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .look-grid {
+    display: flex; gap: 12px; overflow-x: auto; overflow-y: hidden;
+    scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch;
+    padding: 4px 2px 14px; min-width: 0;
+    scrollbar-width: thin; scrollbar-color: var(--line) transparent;
+  }
+  .look-grid::-webkit-scrollbar { height: 5px; }
+  .look-grid::-webkit-scrollbar-thumb { background: var(--line); border-radius: 999px; }
+  .look-grid::-webkit-scrollbar-track { background: transparent; }
+  .polaroid {
+    flex: 0 0 228px; scroll-snap-align: start;
+    background: #fffdfb; border: 1px solid var(--line); border-radius: 12px;
+    padding: 10px 10px 14px; display: flex; flex-direction: column; gap: 10px;
+    box-shadow: 0 4px 14px rgba(30, 36, 43, 0.04);
+    cursor: pointer; text-align: left; font: inherit;
+    transition: transform .15s ease, box-shadow .15s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .polaroid:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(30, 36, 43, 0.08); }
+  .polaroid:active { transform: scale(0.98); }
+  .pol-frame {
+    position: relative; aspect-ratio: 1 / 1; background: var(--ivory);
+    border-radius: 8px; overflow: hidden; display: flex; align-items: center; justify-content: center;
+  }
+  .pol-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .pol-frame.is-sample img { object-fit: contain; padding: 14%; mix-blend-mode: multiply; }
+  .pol-sample-pill {
+    position: absolute; right: 7px; bottom: 7px;
+    font-size: 9.5px; color: var(--muted); background: rgba(255, 254, 251, 0.92);
+    border: 1px solid var(--line); padding: 2px 7px; border-radius: 999px;
+  }
+  .pol-season { font-family: var(--sans); font-size: 10.5px; font-weight: 500; color: var(--gold); letter-spacing: .04em; line-height: 1.5; }
+  .pol-season .meta-look { font-weight: 600; letter-spacing: .12em; margin-right: .35em; }
+  .pol-season .htag { font-weight: 400; letter-spacing: .01em; color: var(--sage); }
+  .pol-note { font-family: var(--sans); font-size: 12.5px; font-weight: 400; color: var(--body); line-height: 1.62; letter-spacing: .01em; margin-top: 3px; word-break: keep-all; text-wrap: balance; }
+  .pol-tags { font-size: 11px; color: var(--sage); line-height: 1.4; margin-top: 4px; }
+
+  /* ---------- Lightbox Modal ---------- */
+  .lb-backdrop {
+    position: fixed; inset: 0; z-index: 100;
+    background: rgba(24, 28, 32, 0.72);
+    backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
+    display: flex; align-items: center; justify-content: center;
+    padding: 20px;
+  }
+  .lb-panel {
+    position: relative; width: 100%; max-width: 420px;
+    background: var(--paper); border: 1px solid var(--line); border-radius: 16px;
+    padding: 14px 14px 18px; box-shadow: 0 18px 48px rgba(0, 0, 0, 0.35);
+    max-height: 88vh; overflow-y: auto;
+  }
+  .lb-close {
+    position: absolute; top: 10px; right: 10px; z-index: 2;
+    width: 38px; height: 38px; border-radius: 999px;
+    border: 1px solid var(--line); background: rgba(248, 246, 240, 0.95);
+    color: var(--ink); font-size: 20px; line-height: 1; cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .lb-frame {
+    aspect-ratio: 4 / 5; width: 100%; background: var(--ivory);
+    border-radius: 10px; overflow: hidden; display: flex; align-items: center; justify-content: center;
+  }
+  .lb-frame img { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .lb-frame.is-sample img { padding: 12%; mix-blend-mode: multiply; }
+  .lb-meta { padding: 14px 4px 2px; }
+  .lb-season { font-family: var(--sans); font-size: 11px; font-weight: 500; color: var(--gold); letter-spacing: .06em; line-height: 1.5; }
+  .lb-season .meta-look { font-weight: 600; letter-spacing: .14em; margin-right: .35em; }
+  .lb-season .htag { font-weight: 400; letter-spacing: .01em; color: var(--sage); }
+  .lb-note { font-family: var(--sans); font-size: 15px; font-weight: 400; color: var(--body); line-height: 1.65; letter-spacing: .005em; margin-top: 6px; word-break: keep-all; text-wrap: balance; }
+  .lb-tags { font-size: 12.5px; color: var(--sage); margin-top: 6px; }
+  .links { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; flex: 0 0 auto; }
+  .links a {
+    display: flex; align-items: center; justify-content: center; text-align: center;
+    min-height: 40px; padding: 6px 6px; line-height: 1.2;
+    border: 1px solid var(--sage); border-radius: 8px; background: var(--paper);
+    color: var(--sage); font-size: 12px; font-weight: 600; text-decoration: none;
+  }
+  .links a.full { grid-column: 1 / -1; }
+  .links a:hover { background: var(--sage); color: var(--paper); }
+
+  /* ---------- Accordion (02 / PLACES) ---------- */
+  .foot-note { font-size: 12.5px; line-height: 1.6; color: var(--muted); margin-top: 22px; }
+  .acc { border-top: 1px solid var(--line); }
+  details.acc-item { border-bottom: 1px solid var(--line); }
+  details.acc-item > summary {
+    list-style: none; cursor: pointer; display: flex; align-items: center;
+    justify-content: space-between; gap: 16px; min-height: 48px; padding: 18px 0;
+  }
+  details.acc-item > summary::-webkit-details-marker { display: none; }
+  .acc-title { display: block; font-family: var(--serif); font-size: 18.5px; font-weight: 700; color: var(--ink); line-height: 1.3; }
+  .acc-sub { display: block; font-size: 13px; color: var(--body); margin-top: 3px; }
+  .acc-icon { position: relative; flex: 0 0 auto; width: 14px; height: 14px; }
+  .acc-icon::before, .acc-icon::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1.2px; background: var(--gold); }
+  .acc-icon::after { transform: rotate(90deg); transition: transform .25s ease; }
+  details[open] > summary .acc-icon::after { transform: rotate(0deg); }
+  .acc-body { display: grid; gap: 20px; padding: 0 0 24px; }
+  .place-name { font-family: var(--serif); font-size: 15.5px; font-weight: 700; color: var(--ink); line-height: 1.35; }
+  .place p { font-size: 14px; line-height: 1.6; color: var(--body); margin-top: 4px; }
+  .place-link {
+    display: inline-flex; align-items: center; min-height: 44px; margin-top: 10px; padding: 8px 14px;
+    border: 1px solid var(--sage); border-radius: 8px; color: var(--sage);
+    font-size: 13px; font-weight: 600; text-decoration: none; background: var(--paper);
+  }
+  .place-link:hover { background: var(--sage); color: var(--paper); }
+
+  /* ---------- Guide Grid (03 / GUIDE) ---------- */
+  /* 03 / GUIDE lede: one line at 390px (and 360px), wraps naturally below ~345px */
+  .lang-kr #guide .lede { font-size: clamp(12.7px, 3.5vw, 13.5px); letter-spacing: -.01em; }
+  .g-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .g-card {
+    min-width: 0; display: flex; flex-direction: column; gap: 10px;
+    padding: 12px 12px 18px; background: var(--paper);
+    border: 1px solid var(--line); border-radius: 14px;
+  }
+  .g-art {
+    display: flex; align-items: center; justify-content: center; aspect-ratio: 1 / 1;
+    background: var(--tint); border-radius: 10px; color: var(--accent);
+    min-width: 0; overflow: hidden; padding: 14px;
+  }
+  .g-art img { width: 100%; height: 100%; object-fit: contain; object-position: center; display: block; mix-blend-mode: multiply; }
+  .g-name { font-family: var(--serif); font-size: 16px; font-weight: 700; color: var(--ink); line-height: 1.3; padding: 0 4px; }
+  .g-desc { font-size: 13px; line-height: 1.55; color: var(--body); padding: 0 4px; }
+  .g-wide {
+    grid-column: 1 / -1; display: flex; flex-direction: row; align-items: center; gap: 14px;
+    padding: 14px; background: var(--ivory); border: 1px solid var(--line); border-radius: 14px;
+  }
+  .g-wide .g-art { flex: 0 0 144px; width: 144px; height: 84px; aspect-ratio: auto; padding: 8px; }
+  .g-wide .g-art img { width: 100%; height: 100%; object-fit: contain; object-position: center; }
+  .g-wide > div:last-child { flex: 1; min-width: 0; }
+  .g-label { font-family: var(--display); font-size: 12px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--terra); }
+  .g-wide .g-name { padding: 0; margin-top: 2px; }
+  .g-wide .g-desc { padding: 0; margin-top: 4px; }
+
+  /* ---------- Tips ---------- */
+  .tips { display: grid; gap: 12px; margin-top: 24px; }
+  .tip {
+    padding: 20px; background: var(--paper);
+    border: 1px solid var(--line); border-radius: 14px;
+    display: flex; align-items: flex-start; gap: 12px;
+  }
+  .tip-num {
+    font-family: var(--display); font-size: 14px; font-weight: 600;
+    color: var(--gold); min-width: 24px; line-height: 1.45;
+  }
+  .tip-t { font-family: var(--serif); font-size: 16.5px; font-weight: 700; color: var(--ink); line-height: 1.4; }
+  .tip-d { font-size: 13.5px; color: var(--body); line-height: 1.55; margin-top: 4px; }
+
+  /* ---------- Curator ---------- */
+  .curator {
+    background: var(--ivory); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+    padding: 60px 0;
+  }
+  .curator h2 {
+    font-family: var(--serif); font-size: 25px; font-weight: 700;
+    color: var(--ink); line-height: 1.35; margin: 12px 0 16px;
+  }
+  .curator p.body { font-size: 15px; line-height: 1.85; color: var(--body); }
+  .curator .sign {
+    margin-top: 20px; font-family: var(--serif); font-size: 14.5px;
+    font-weight: 700; color: var(--ink); letter-spacing: .04em;
+  }
+  .curator .sign span {
+    font-family: var(--display); font-size: 13px; letter-spacing: .2em;
+    color: var(--sage); font-weight: 600; margin-left: 6px;
+  }
+
+  /* ---------- Footer ---------- */
+  .site-foot { padding: 48px 0 calc(56px + env(safe-area-inset-bottom)); text-align: center; }
+  .foot-brand { font-family: var(--serif); font-size: 18px; font-weight: 700; color: var(--ink); }
+  .foot-line { font-size: 13px; color: var(--body); margin-top: 10px; }
+  .foot-copy { font-size: 12px; color: var(--muted); margin-top: 16px; letter-spacing: .06em; }
+
+  .lang-en .name { font-size: 18.5px; }
+
+  @media (max-width: 420px) {
+    .back-head { gap: 6px; }
+    .back-name { font-size: 14.5px; }
+    .lang-en .back-name { font-size: 12.5px; letter-spacing: .03em; }
+    .back-intro { font-size: 10.5px; }
+    .lang-en .back-intro { font-size: 10px; }
+  }
+  @media (max-width: 340px) {
+    .back-head { gap: 4px; }
+    .back-name { font-size: 12.5px; }
+    .lang-en .back-name { font-size: 11.5px; }
+    .back-intro { font-size: 9.8px; letter-spacing: -.02em; }
+    .lang-en .back-intro { font-size: 9.5px; }
+  }
+  @media (max-width: 400px) {
+    .nav a .k { display: none; }
+    .nav { gap: 8px; }
+    .nav a { font-size: 10.5px; letter-spacing: .08em; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .flip-inner, details.acc-item .acc-icon::after, .chip { transition: none; }
+  }
+  </style>
+</head>
+<body class="lang-kr">
+  <header class="site-head">
+    <div class="wrap">
+      <nav aria-label="주요 메뉴" id="main-nav">
+        <ul class="nav">
+          <li><a href="#brands">BRANDS <span class="k">브랜드</span></a></li>
+          <li><a href="#places">PLACES <span class="k">구매처</span></a></li>
+          <li><a href="#guide">GUIDE <span class="k">가이드</span></a></li>
+          <li><a href="#looks">LOOKS <span class="k">착용기록</span></a></li>
+          <li><a href="#notes">NOTES <span class="k">팁</span></a></li>
+        </ul>
+      </nav>
+      <div class="lang" role="group" aria-label="언어 선택" id="lang-group">
+        <button type="button" data-lang="kr" aria-pressed="true">KR</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <img class="knot" src="assets/knot.jpg" alt="" aria-hidden="true">
+      <p class="slogan">
+        <span class="k">일상에서 입는 한국,</span>
+        <span class="e">Wear a little Korea every day.</span>
+      </p>
+      <h1 id="hero-title">매일 한복</h1>
+      <p class="sub">EVERYDAY HANBOK</p>
+      <p class="byline">Curated by <strong>솔피 · SOLPI</strong></p>
+      <div class="divider" aria-hidden="true"></div>
+      <p class="intro">
+        <span class="k">특별한 날이 아니어도 괜찮아요.<br>오늘의 일상에 한복을 더해 보세요.</span>
+        <span class="e">You don't need a special occasion.<br>Make hanbok part of your everyday life.</span>
+      </p>
+    </section>
+
+    <section class="section" id="brands" aria-labelledby="brands-title">
+      <div class="wrap">
+        <p class="eyebrow">01 / BRANDS</p>
+        <h2 id="brands-title">
+          <span class="k">한복 구경 시작하기</span>
+          <span class="e">Start exploring hanbok</span>
+        </h2>
+        <p class="lede">
+          <span class="k">카드를 누르면 브랜드 정보를 볼 수 있어요.</span>
+          <span class="e">Tap a card to see brand details.</span>
+        </p>
+        <div class="filters" id="filters" role="group" aria-label="카테고리 필터"></div>
+        <p class="count" id="count" aria-live="polite"></p>
+        <div class="list" id="list"></div>
+      </div>
+    </section>
+
+    <section class="section" id="places" aria-labelledby="places-title">
+      <div class="wrap">
+        <p class="eyebrow">02 / PLACES</p>
+        <h2 id="places-title">
+          <span class="k">한복을 만나는 곳</span>
+          <span class="e">Where to find hanbok</span>
+        </h2>
+        <p class="lede">
+          <span class="k">사진으로만 보던 한복을 직접 만나 보세요.</span>
+          <span class="e">Discover hanbok beyond the screen.</span>
+        </p>
+        <div class="acc" id="places-acc"></div>
+        <p class="foot-note">
+          <span class="k">행사 일정과 매장 운영시간은 변경될 수 있으니 방문 전 공식 안내를 확인해 주세요.</span>
+          <span class="e">Event dates and store hours may change. Please check official information before visiting.</span>
+        </p>
+      </div>
+    </section>
+
+    <section class="section" id="guide" aria-labelledby="guide-title">
+      <div class="wrap">
+        <p class="eyebrow">03 / GUIDE</p>
+        <h2 id="guide-title">
+          <span class="k">처음 만나는 한복</span>
+          <span class="e">Getting started with hanbok</span>
+        </h2>
+        <p class="lede">
+          <span class="k">한복 한 벌이 아니어도 괜찮아요. 작은 변화부터 시작해 보세요.</span>
+          <span class="e">You don't need a full outfit to begin. Start with small changes.</span>
+        </p>
+        <div class="g-grid" id="guide-grid"></div>
+      </div>
+    </section>
+
+    <section class="section" id="looks" aria-labelledby="looks-title">
+      <div class="wrap">
+        <p class="eyebrow">04 / WORN BY SOLPI</p>
+        <h2 id="looks-title">
+          <span class="k">이렇게 입어 봤어요</span>
+          <span class="e">How I wore them</span>
+        </h2>
+        <p class="lede">
+          <span class="k">실제로 입어 본 조합을 보여 드려요. 도전해 보세요!</span>
+          <span class="e">Real outfits I've worn. Give them a try!</span>
+        </p>
+        <p class="look-scroll-hint">
+          <span class="k">← 옆으로 밀어서 보기 · 사진을 누르면 크게 열려요</span>
+          <span class="e">← Swipe sideways · Tap a photo to enlarge</span>
+        </p>
+        <div class="look-grid" id="look-grid" aria-label="이렇게 입어 봤어요 가로 스크롤"></div>
+      </div>
+    </section>
+
+    <section class="section" id="notes" aria-labelledby="notes-title">
+      <div class="wrap">
+        <p class="eyebrow">05 / NOTES</p>
+        <h2 id="notes-title">
+          <span class="k">한복을 입으며 알게 된 것들</span>
+          <span class="e">Things learned while wearing hanbok</span>
+        </h2>
+        <p class="lede">
+          <span class="k">한복을 일상에서 즐기기 위한 작은 팁을 나눠요.</span>
+          <span class="e">Small notes for enjoying hanbok every day.</span>
+        </p>
+        <div class="tips" id="tips"></div>
+      </div>
+    </section>
+
+    <section class="curator" id="curator" aria-labelledby="curator-title">
+      <div class="wrap">
+        <p class="eyebrow">A NOTE FROM SOLPI</p>
+        <h2 id="curator-title">
+          <span class="k">한복이 일상이 되는 순간</span>
+          <span class="e">When hanbok becomes part of everyday life</span>
+        </h2>
+        <p class="body">
+          <span class="k">한복을 즐겨 입는 한국어 교사가 전하는 작은 한복 기록입니다. 제가 입은 한복에 관심을 보여 준 분들을 위해 시작한 개인 큐레이션 페이지예요. 직접 입고 경험하며 발견한 브랜드와 이야기를 천천히 모아 나누고 싶어요.</span>
+          <span class="e">Little notes on hanbok from a Korean language teacher who loves wearing it every day. This personal curation began for the people who asked about the hanbok I wear. I'm slowly gathering the brands and stories discovered through my own experience.</span>
+        </p>
+        <p class="sign">— 솔피 <span>SOLPI</span></p>
+      </div>
+    </section>
+  </main>
+
+  <div class="lb-backdrop" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="룩북 사진 크게 보기">
+    <div class="lb-panel">
+      <button type="button" class="lb-close" id="lb-close" aria-label="닫기">×</button>
+      <div class="lb-frame" id="lb-frame"><img id="lb-img" src="" alt=""></div>
+      <div class="lb-meta">
+        <p class="lb-season" id="lb-season"></p>
+        <h3 class="lb-note" id="lb-note"></h3>
+        <p class="lb-tags" id="lb-tags"></p>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <p class="foot-brand">매일 한복 · EVERYDAY HANBOK</p>
+      <p class="foot-line">
+        <span class="k">브랜드와 제휴하지 않은 솔피(SOLPI)의 개인 큐레이션입니다.</span>
+        <span class="e">Independently curated by SOLPI — not affiliated with any brand.</span>
+      </p>
+      <p class="foot-copy">© 2026 EVERYDAY HANBOK · SOLPI</p>
+    </div>
+  </footer>
+
+  <script>
+  /* =========================================================
+     구글 시트 연동 설정 (배포본에서 자동 반영)
+     - 구글 시트 주소: https://docs.google.com/spreadsheets/d/여기가_SHEET_ID/edit
+     - 시트 탭 이름: BRANDS, LOOKS
+     - 아래 SHEET_ID를 채우고 시트를 '링크가 있는 모든 사용자 보기 가능'으로 켜면
+       사이트를 열 때마다 시트 내용을 자동으로 불러옵니다.
+     - 비워 두거나 오프라인일 때는 아래 기본 데이터를 보여 줍니다.
+     ========================================================= */
+  const SHEET_ID = "1NPxzYlrhndTzAMzi22dCEe2RRl9yU70qtv9UBxJi4cQ";
+
+  const CATEGORIES = [
+    { id: "all",         kr: "전체",          en: "All" },
+    { id: "everyday",    kr: "일상·믹스매치",  en: "Everyday" },
+    { id: "modern",      kr: "모던·세련미",    en: "Modern" },
+    { id: "traditional", kr: "전통·한국적 멋", en: "Traditional" },
+    { id: "gender",      kr: "개성·젠더리스",  en: "Gender-neutral" },
+    { id: "first",       kr: "입문 추천",      en: "First Hanbok" },
+    { id: "accessories", kr: "소품·잡화",      en: "Accessories" }
+  ];
+
+  const LINK_HOME = { kr: "홈페이지", en: "Homepage" };
+  const LINK_INSTA = { kr: "인스타그램", en: "Instagram" };
+
+  const BRANDS = [
+    {
+      categories: ["everyday", "first"], worn: true, tint: "#E3E8DF", accent: "#526752",
+      mark: { kr: "허", en: "HS" },
+      name: "허사랑한복", nameEn: "HEOSARANG",
+      intro: { kr: "일상 옷차림에 자연스럽게 어우러지는 생활한복", en: "Everyday hanbok blending naturally with daily wear." },
+      tags: { kr: "#일상복매칭 #믹스매치 #데일리", en: "#Everyday #MixAndMatch #DailyWear" },
+      route: { kr: "자사몰 · 주문 제작 (쇼룸 없음)", en: "Official store · Made to order (no showroom)" },
+      review: { title: { kr: "일상복과 자연스럽게", en: "Effortless everyday styling" },
+        body: { kr: "평소 입던 옷에 자연스럽게 더해서 입을 수 있는 한복을 여러 종류 볼 수 있어요.",
+                en: "You'll find a variety of hanbok pieces that blend naturally with the clothes you already wear." },
+        note: { kr: "일부 상품 주문 제작", en: "Selected items made to order" } },
+      memo: { kr: "예시) 청바지 위에도 부담 없고 세탁이 편해요.", en: "e.g. Easy to pair with jeans and simple to wash." },
+      links: [ { label: LINK_HOME, url: "https://heosarang.kr/" },
+               { label: LINK_INSTA, url: "https://www.instagram.com/heo_sarang/" } ]
+    },
+    {
+      categories: ["everyday", "first"], worn: true, tint: "#F1E1DA", accent: "#B26852",
+      mark: { kr: "민주화", en: "MJ" },
+      name: "민주화한복", nameEn: "Minjuhwa Hanbok",
+      intro: { kr: "부산에서 전통 바느질로 짓는 일상 생활한복", en: "Everyday hanbok crafted with traditional stitching in Busan." },
+      tags: { kr: "#허리치마 #믹스매치 #한복입문", en: "#WrapSkirts #MixAndMatch #FirstHanbok" },
+      route: { kr: "자사몰 · 부산 자체 제작", en: "Official store · Made in Busan" },
+      review: { title: { kr: "나의 허리치마 맛집", en: "My go-to for hanbok skirts" },
+        body: { kr: "허리치마를 찾는다면 추천하고 싶은 브랜드예요. 평소 입던 블라우스나 니트와 함께 입어 보세요.",
+                en: "My go-to for hanbok wrap skirts. Try pairing one with your favorite blouse or knitwear." } },
+      memo: { kr: "예시) 허리끈 고정이 편해서 잘 안 흘러내려요.", en: "e.g. The waist tie stays secure all day." },
+      links: [ { label: LINK_HOME, url: "http://m.minjuhwa.co.kr/" },
+               { label: LINK_INSTA, url: "https://www.instagram.com/minjuhwa_/" } ]
+    },
+    {
+      categories: ["modern", "gender"], worn: true, tint: "#E9E6DC", accent: "#1E242B",
+      mark: { kr: "TM3", en: "TM3" },
+      name: "TM3", nameEn: null,
+      intro: { kr: "전통 구조를 재해석한 남녀공용 스트릿 한복", en: "Gender-neutral street hanbok with traditional motifs." },
+      tags: { kr: "#젠더리스 #모던한복 #세련미", en: "#GenderNeutral #ModernHanbok #Sophisticated" },
+      route: { kr: "자사몰 · 무신사 입점", en: "Official store · Musinsa" },
+      review: { title: { kr: "성별의 경계를 넘어", en: "Beyond gender boundaries" },
+        body: { kr: "한복다운 특징과 세련된 디자인의 조화가 매력적이에요. 특히 젠더리스 스타일을 좋아한다면 추천해요.",
+                en: "Traditional hanbok details meet sophisticated design. Especially appealing if you enjoy gender-neutral fashion." } },
+      links: [ { label: LINK_HOME, url: "https://tm3.co.kr/" },
+               { label: LINK_INSTA, url: "https://www.instagram.com/tmthree_official/" } ]
+    },
+    {
+      categories: ["traditional"], worn: true, tint: "#F1E1DA", accent: "#B26852",
+      mark: { kr: "다래원", en: "DR" },
+      name: "다래원한복", nameEn: "Daraewon",
+      intro: { kr: "기본에 충실하고 조화로운 클래식 모던한복", en: "Classic modern hanbok rooted in balanced form." },
+      tags: { kr: "#전통미 #한국적멋 #멋부림", en: "#TraditionalBeauty #KoreanElegance" },
+      route: { kr: "자사몰 · 스마트스토어", en: "Official store · Smart Store" },
+      review: { title: { kr: "한국적인 멋을 한껏", en: "Embrace traditional elegance" },
+        body: { kr: "한복 특유의 아름다움을 마음껏 즐기고 싶은 날에.\n저는 검무할 때 자주 입어요.",
+                en: "For days when you want to savor hanbok's own beauty.\nI often wear it for sword dance." } },
+      links: [ { label: LINK_HOME, url: "https://dareawon.com/" },
+               { label: LINK_INSTA, url: "https://www.instagram.com/dareawon/" } ]
+    },
+    {
+      categories: ["everyday", "first"], worn: true, tint: "#E3E8DF", accent: "#526752",
+      mark: { kr: "낭랑", en: "NR" },
+      name: "낭랑한복", nameEn: "Nangrang Hanbok",
+      intro: { kr: "편안한 착용감과 여유로운 선의 데일리 한복", en: "Comfort-first everyday hanbok with relaxed lines." },
+      tags: { kr: "#편안함 #데일리 #일상한복", en: "#Comfort #DailyWear #EverydayHanbok" },
+      route: { kr: "텀블벅 펀딩", en: "Tumblbug crowdfunding" },
+      review: { title: { kr: "편안한 한복 생활", en: "Comfort in everyday hanbok" },
+        body: { kr: "부담 없이 편안하게 한복을 입고 싶은 날에 추천해요.",
+                en: "A great choice for days when you want to wear hanbok comfortably and casually." } },
+      links: [ { label: LINK_INSTA, url: "https://www.instagram.com/nangrang_korea/", full: true } ]
+    },
+    {
+      categories: ["traditional", "everyday"], worn: true, tint: "#EFE7D7", accent: "#9A7F55",
+      mark: { kr: "몽상", en: "MB" },
+      name: "몽상부띠끄", nameEn: "MONGSANG BOUTIQUE",
+      intro: { kr: "전통 모티브를 일상복에 녹인 한복 브랜드", en: "Traditional Korean motifs woven into everyday wear." },
+      tags: { kr: "#전통미 #일상한복 #한국적디자인", en: "#TraditionalDetails #EverydayHanbok #KoreanDesign" },
+      route: { kr: "스마트스토어 · 텀블벅 펀딩", en: "Smart Store · Tumblbug" },
+      review: { title: { kr: "일상에 스며든 전통", en: "Tradition woven into daily life" },
+        body: { kr: "전통 한복의 느낌을 충분히 살리면서 일상에서도 입기 좋은 옷을 찾는다면 추천해요.",
+                en: "Ideal if you love traditional hanbok aesthetics but want something suited to everyday life." } },
+      links: [ { label: { kr: "스마트스토어", en: "Online store" }, url: "https://m.smartstore.naver.com/mongsangbtq" },
+               { label: LINK_INSTA, url: "https://www.instagram.com/mongsang_boutique/" } ]
+    },
+    {
+      categories: ["everyday", "modern"], worn: true, tint: "#E9E6DC", accent: "#526752",
+      mark: { kr: "무릇", en: "MR" },
+      name: "무릇", nameEn: "MOOROOTS",
+      intro: { kr: "익숙한 소재와 담백한 선의 모던 생활한복", en: "Modern everyday hanbok in familiar fabrics." },
+      tags: { kr: "#니트 #믹스매치 #일상복", en: "#Knitwear #MixAndMatch #Everyday" },
+      route: { kr: "자사몰", en: "Official store" },
+      review: { title: { kr: "익숙한 옷, 새로운 멋", en: "Familiar clothes, a fresh look" },
+        body: { kr: "니트처럼 익숙한 아이템으로 한복 스타일에 자연스럽게 다가갈 수 있어요.",
+                en: "Explore hanbok-inspired styling through familiar pieces such as knitwear." } },
+      links: [ { label: LINK_HOME, url: "https://mooroots.com/" },
+               { label: LINK_INSTA, url: "https://www.instagram.com/moo_roots/" } ]
+    },
+    {
+      categories: ["modern", "first"], worn: true, tint: "#F1E1DA", accent: "#B26852",
+      mark: { kr: "리슬", en: "LS" },
+      name: "리슬", nameEn: "LEESLE",
+      intro: { kr: "일상과 격식을 아우르는 모던 한복", en: "Modern hanbok for daily wear and formal moments." },
+      tags: { kr: "#오프라인매장 #모던한복 #입문추천", en: "#PhysicalStores #ModernHanbok #FirstHanbok" },
+      route: { kr: "자사몰 · 매장 3곳 (홍대·인사·전주)", en: "Official store · 3 stores (Hongdae·Insa·Jeonju)" },
+      review: { title: { kr: "첫 한복을 만나는 곳", en: "Discover your first hanbok" },
+        body: { kr: "한복을 직접 보고 입어 본 후 구매하고 싶다면 추천해요.",
+                en: "A great starting point if you prefer to see and try on hanbok before buying." },
+        note: { kr: "오프라인 매장", en: "Physical stores" } },
+      links: [ { label: LINK_HOME, url: "https://www.leesle.com/" },
+               { label: LINK_INSTA, url: "https://www.instagram.com/leesle/" } ]
+    },
+    {
+      categories: ["modern"], worn: true, limited: { kr: "기간 한정 판매", en: "Limited releases" },
+      tint: "#EFE7D7", accent: "#9A7F55",
+      mark: { kr: "하플리", en: "HP" },
+      name: "하플리", nameEn: "H,apply",
+      intro: { kr: "오늘의 미감으로 짓는 K-헤리티지 스튜디오", en: "K-heritage studio reinterpreting hanbok for today." },
+      tags: { kr: "#모던한복 #세련미 #한국적디자인", en: "#ModernHanbok #Sophisticated #KoreanDesign" },
+      route: { kr: "주제별 드롭 · 전량 예약 제작", en: "Themed drops · Pre-order only" },
+      review: { title: { kr: "한복의 현대적인 아름다움", en: "Tradition meets modern elegance" },
+        body: { kr: "한복다운 특징을 살리면서도 세련된 분위기를 연출하고 싶을 때 추천해요.",
+                en: "A wonderful choice for a sophisticated look that retains the distinctive beauty of hanbok." },
+        note: { kr: "기간 한정 예약 판매 · 일정은 공식 SNS 참고",
+                en: "Limited-time pre-orders · see official SNS" } },
+      links: [ { label: LINK_HOME, url: "https://happly.co.kr/" },
+               { label: LINK_INSTA, url: "https://www.instagram.com/happly_hanbokbeagle/" } ]
+    },
+    {
+      categories: ["accessories", "first"], worn: false, tint: "#E3E8DF", accent: "#526752",
+      mark: { kr: "온고", en: "OG" },
+      name: "온고", nameEn: "ONGO",
+      intro: { kr: "전통 매듭의 미감을 풀어낸 액세서리 브랜드", en: "Accessories inspired by Korea's traditional knot motif." },
+      tags: { kr: "#모자 #한복소품 #가벼운입문", en: "#Hats #Accessories #FirstHanbok" },
+      route: { kr: "자사몰 · 무신사 · 성수 플래그십", en: "Official store · Musinsa · Seongsu flagship" },
+      review: { title: { kr: "작은 소품부터 시작하기", en: "Start with the little things" },
+        body: { kr: "한복 한 벌이 아직 부담스럽다면 모자 같은 소품으로 한국적인 멋을 더해 보세요.",
+                en: "Not ready for a full hanbok outfit? Start with a hat or another Korean-inspired accessory." } },
+      links: [ { label: LINK_HOME, url: "https://oldthingsneverdie.com/" },
+               { label: LINK_INSTA, url: "https://www.instagram.com/ongo.official/" } ]
+    }
+  ];
+
+  const PLACES = [
+    { open: false,
+      title: { kr: "한복 행사", en: "Hanbok events" },
+      sub: { kr: "여러 브랜드를 한자리에서", en: "Discover multiple brands in one place" },
+      items: [
+        { name: { kr: "한복상점", en: "Hanbok Expo" },
+          desc: { kr: "다양한 한복 브랜드의 옷과 소품을 직접 만나 볼 수 있는 행사예요.", en: "Explore clothing and accessories from a variety of hanbok brands." },
+          link: "https://www.kcdf.or.kr/hanbokexpo/" },
+        { name: { kr: "한복살롱", en: "Hanbok Salon" },
+          desc: { kr: "한복 브랜드와 창작자들의 다양한 작품을 만나 보세요.", en: "Discover creations by hanbok brands and independent designers." } }
+      ] },
+    { open: false,
+      title: { kr: "오프라인 매장", en: "Physical stores" },
+      sub: { kr: "직접 보고 입어 보는 한복", en: "See and try on hanbok in person" },
+      items: [
+        { name: { kr: "리슬", en: "LEESLE" },
+          desc: { kr: "직접 한복을 입어 보고 자신에게 어울리는 스타일을 찾아보세요.", en: "Try on hanbok and discover a style that suits you." },
+          link: "https://www.leesle.com/shopinfo/store.html", linkLabel: { kr: "매장 안내 보기", en: "View store info" } },
+        { name: { kr: "브랜드 쇼룸", en: "Brand showrooms" },
+          desc: { kr: "방문하기 전에 공식 SNS에서 운영시간과 예약 필요 여부를 확인하세요.", en: "Check official social media for opening hours and appointments before visiting." } }
+      ] },
+    { open: false,
+      title: { kr: "온라인 구매", en: "Shopping online" },
+      sub: { kr: "나에게 맞는 구매 방법", en: "Find the right way to shop" },
+      items: [
+        { name: { kr: "공식 쇼핑몰", en: "Official stores" },
+          desc: { kr: "브랜드 카드의 홈페이지 버튼에서 구매처를 확인할 수 있어요.", en: "Use the website links on the brand cards to find official stores." } },
+        { name: { kr: "예약 판매·주문 제작", en: "Pre-orders & made-to-order" },
+          desc: { kr: "주문 기간과 제작 기간, 배송 일정을 확인하세요.", en: "Check ordering periods, production times and delivery dates." } },
+        { name: { kr: "크라우드펀딩", en: "Crowdfunding" },
+          desc: { kr: "프로젝트별 일정과 배송 및 환불 조건을 확인하세요.", en: "Check each project's schedule, delivery and refund terms." } }
+      ] }
+  ];
+
+  // 실제 수채화 일러스트 (hanbok-life/assets/*.jpg)
+  const GUIDE_IMG = {
+    jeogori: { src: "assets/jeogori.jpg", alt: "저고리 일러스트" },
+    skirt:   { src: "assets/skirt.jpg",   alt: "허리치마 일러스트" },
+    dress:   { src: "assets/dress.jpg",   alt: "철릭원피스 일러스트" },
+    outer:   { src: "assets/outer.jpg",   alt: "한복 아우터 일러스트" },
+    acc:     { src: "assets/acc.jpg",     alt: "한복 소품: 갓, 주머니, 노리개" }
+  };
+
+  const GUIDE = [
+    { art: "jeogori", tint: "#F1E1DA", accent: "#B26852",
+      name: { kr: "저고리", en: "Jeogori Top" },
+      desc: { kr: "청바지와도 잘 어울리는 한복 윗옷", en: "A hanbok top that pairs effortlessly with jeans." } },
+    { art: "skirt", tint: "#E3E8DF", accent: "#526752",
+      name: { kr: "허리치마", en: "Wrap Skirt" },
+      desc: { kr: "평소 입던 니트나 블라우스와 함께", en: "Pair it with your favorite knitwear or blouse." } },
+    { art: "dress", tint: "#EFE7D7", accent: "#9A7F55",
+      name: { kr: "철릭원피스", en: "Cheollik Dress" },
+      desc: { kr: "한 벌로 완성하는 한복 스타일", en: "A complete hanbok silhouette in one piece." } },
+    { art: "outer", tint: "#E3E8DF", accent: "#526752",
+      name: { kr: "한복 아우터", en: "Hanbok Outerwear" },
+      desc: { kr: "일상복 위에 가볍게 걸치는 한복", en: "Layered lightly over your everyday clothes." } },
+    { wide: true, art: "acc", tint: "#F1E1DA", accent: "#B26852",
+      label: "START SMALL",
+      name: { kr: "한복 소품", en: "Hanbok Accessories" },
+      desc: { kr: "한 벌이 부담스럽다면 모자·가방·노리개 같은 작은 소품부터 시작해 보세요.",
+              en: "Not ready for a full outfit? Start with a hat, pouch, or knot charm." } }
+  ];
+
+  const TIPS = [
+    { n: "01",
+      t: { kr: "실제 치수 비교하기", en: "Compare actual measurements" },
+      d: { kr: "브랜드마다 품과 기장 기준이 달라 평소 잘 맞는 옷의 단면 치수를 재 두면 실패가 적어요.",
+           en: "Fits vary by brand — measuring a favorite piece flat helps you pick the right size." } },
+    { n: "02",
+      t: { kr: "제작·펀딩 배송 일정 확인", en: "Check made-to-order timelines" },
+      d: { kr: "주문 제작이나 크라우드펀딩 제품은 수령까지 몇 주가 걸리니 입을 날짜를 미리 계산해 보세요.",
+           en: "Made-to-order and crowdfunding pieces can take weeks — plan ahead for key dates." } },
+    { n: "03",
+      t: { kr: "일상복과 믹스매치", en: "Mix & match with daily wear" },
+      d: { kr: "저고리 + 데님, 허리치마 + 니트처럼 한 가지씩만 섞어도 충분히 자연스러워요.",
+           en: "Start with one piece — jeogori with denim, or a wrap skirt with knitwear." } }
+  ];
+
+  /* 04 / WORN BY SOLPI — 6 real lookbook photos in curated order (1 → 6).
+     Brand·season·caption per look, as sent by SOLPI (KR kept verbatim). */
+  const DEFAULT_LOOKS = [
+    {
+      img: "assets/looks/look-01.jpg", isSample: false,
+      brand: { kr: "민주화한복", en: "Minjuhwa Hanbok" },
+      season: { kr: "봄", en: "Spring" },
+      note: { kr: "티셔츠에도 자연스럽게 어울려요.", en: "Pairs naturally even with a simple T-shirt." },
+      tags: { kr: "", en: "" }
+    },
+    {
+      img: "assets/looks/look-02.jpg", isSample: false,
+      brand: { kr: "민주화한복", en: "Minjuhwa Hanbok" },
+      season: { kr: "겨울", en: "Winter" },
+      note: { kr: "단아하지만 평범하지 않은 원피스 한 벌.", en: "A graceful dress that is anything but ordinary." },
+      tags: { kr: "", en: "" }
+    },
+    {
+      img: "assets/looks/look-03.jpg", isSample: false,
+      brand: { kr: "무릇", en: "MOOROOTS" },
+      season: { kr: "가을", en: "Autumn" },
+      note: { kr: "색감, 소재 모두 일상적이라 더욱 자연스러운 한복이에요.", en: "Colors and fabrics made for everyday wear—effortlessly natural." },
+      tags: { kr: "", en: "" }
+    },
+    {
+      img: "assets/looks/look-04.jpg", isSample: false,
+      brand: { kr: "다래원한복", en: "Daraewon" },
+      season: { kr: "가을", en: "Autumn" },
+      note: { kr: "옛 문양을 더한 반조끼와 저고리! 슬랙스랑도 잘 어울리죠?", en: "A vest and jeogori with traditional motifs—looks great with slacks, too!" },
+      tags: { kr: "", en: "" }
+    },
+    {
+      img: "assets/looks/look-05.jpg", isSample: false,
+      brand: { kr: "TM3", en: "TM3" },
+      season: { kr: "여름", en: "Summer" },
+      note: { kr: "툭 걸치면 한복의 맛을 살려줘서 인기가 많은 답호예요.", en: "A popular dapho coat that adds effortless hanbok charm." },
+      tags: { kr: "", en: "" }
+    },
+    {
+      img: "assets/looks/look-06.jpg", isSample: false,
+      brand: { kr: "다래원한복", en: "Daraewon" },
+      season: { kr: "가을", en: "Autumn" },
+      note: { kr: "한 폭의 그림을 입은 느낌도, 한복과 함께라면 가능해요!", en: "It feels like wearing a painting—with hanbok, that's possible!" },
+      tags: { kr: "", en: "" }
+    }
+  ];
+
+  const TURN_ICON = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.5"/><path d="M20 4v4.5h-4.5"/><path d="M20 12a8 8 0 0 1-13.7 5.6L4 15.5"/><path d="M4 20v-4.5h4.5"/></svg>`;
+  const bi = (p) => `<span class="k">${p.kr}</span><span class="e">${p.en}</span>`;
+  const esc = (v) => String(v == null ? "" : v).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+  /* Split a review body sentence by sentence so each sentence sits on its own line */
+  function splitSentences(text) {
+    const t = String(text || "").trim();
+    if (!t) return [];
+    const out = [];
+    let start = 0;
+    for (let i = 0; i < t.length; i++) {
+      if (".?!。？！".includes(t[i])) {
+        const next = t[i + 1];
+        if (next === undefined || /\s/.test(next)) {
+          out.push(t.slice(start, i + 1).trim());
+          start = i + 1;
+        }
+      }
+    }
+    const rest = t.slice(start).trim();
+    if (rest) out.push(rest);
+    return out.filter(Boolean);
+  }
+  const SIG_HTML = '<span class="q-sig">- solpi</span>';
+  const quoteLines = (text) => {
+    const lines = splitSentences(text);
+    return lines.map((line, i) => `<span class="q-line">${esc(line)}${i === lines.length - 1 ? SIG_HTML : ""}</span>`).join("");
+  };
+
+  const filtersEl = document.getElementById("filters");
+  const listEl = document.getElementById("list");
+  const lookGridEl = document.getElementById("look-grid");
+  const countEl = document.getElementById("count");
+  let cards = [];
+
+  const chips = CATEGORIES.map((c) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "chip";
+    btn.dataset.filter = c.id;
+    btn.setAttribute("aria-pressed", "false");
+    btn.innerHTML = bi({ kr: c.kr, en: c.en });
+    filtersEl.appendChild(btn);
+    return btn;
+  });
+
+  function setFlipped(card, on) {
+    card.classList.toggle("is-flipped", on);
+    card.setAttribute("aria-expanded", String(on));
+    card.querySelector(".front").inert = on;
+    card.querySelector(".back").inert = !on;
+  }
+
+  function buildCard(b) {
+    const el = document.createElement("article");
+    el.className = "flip";
+    el.tabIndex = 0;
+    el.setAttribute("role", "button");
+    el.setAttribute("aria-expanded", "false");
+
+    const badges = [];
+    if (b.worn) badges.push(`<span class="badge">✓ ${bi({ kr: "직접 입어 봤어요", en: "Personally worn" })}</span>`);
+    if (b.limited) badges.push(`<span class="badge limited">${bi(b.limited)}</span>`);
+
+    const links = b.links.map((l) =>
+      `<a href="${l.url}" target="_blank" rel="noopener noreferrer"${l.full ? ' class="full"' : ""}>${bi(l.label)}</a>`
+    ).join("");
+
+    const intro = b.intro || { kr: "", en: "" };
+    const route = b.route || { kr: "", en: "" };
+    const bodyKr = quoteLines(b.review.body.kr);
+    const bodyEn = quoteLines(b.review.body.en || b.review.body.kr);
+
+    el.innerHTML = `
+      <div class="flip-inner">
+        <section class="face front">
+          <div class="logo" style="--tint:${b.tint};--accent:${b.accent}" aria-hidden="true">
+            <span class="mark k">${b.mark.kr}</span>
+            <span class="mark en e">${b.mark.en}</span>
+            <span class="rule"></span>
+          </div>
+          <div class="info">
+            ${badges.length ? `<div class="badges">${badges.join("")}</div>` : `<div class="badges" aria-hidden="true"></div>`}
+            <div class="info-main">
+              <h3 class="name">${b.name}${b.nameEn ? `<span class="name-en e">${b.nameEn}</span>` : ""}</h3>
+              <p class="tags">${bi(b.tags)}</p>
+            </div>
+            <div class="more">
+              <span>${bi({ kr: "더 알아보기", en: "Discover more" })}</span>
+              <span class="turn">${TURN_ICON}</span>
+            </div>
+          </div>
+        </section>
+        <section class="face back">
+          <div class="back-top">
+            <header class="back-head">
+              <h3 class="back-name"><span class="k">${esc(b.name)}</span><span class="e">${esc(b.nameEn || b.name)}</span></h3>
+              <p class="back-intro">${bi(intro)}</p>
+            </header>
+            <div class="back-rule" aria-hidden="true"></div>
+            <blockquote class="quote">
+              <span class="q-mark" aria-hidden="true">“</span>
+              <div class="quote-block">
+                <h4 class="rev-title">${bi(b.review.title)}</h4>
+                <p class="rev-body"><span class="k">${bodyKr}</span><span class="e">${bodyEn}</span></p>
+              </div>
+            </blockquote>
+          </div>
+          <div class="back-bottom">
+            <div class="back-rule" aria-hidden="true"></div>
+            ${(route.kr || route.en) ? `<p class="route">
+              <span class="route-label">${bi({ kr: "판매처", en: "WHERE TO BUY" })}</span>
+              <span class="route-val">${bi(route)}</span>
+            </p>` : ""}
+            <div class="links">${links}</div>
+          </div>
+        </section>
+      </div>`;
+
+    el.style.setProperty("--accent", b.accent);
+    el.addEventListener("click", (e) => {
+      if (e.target.closest("a")) return;
+      setFlipped(el, !el.classList.contains("is-flipped"));
+    });
+    el.addEventListener("keydown", (e) => {
+      if (e.target !== el) return;
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        setFlipped(el, !el.classList.contains("is-flipped"));
+      }
+    });
+
+    setFlipped(el, false);
+    return { el, categories: b.categories };
+  }
+
+  let currentFilter = sessionStorage.getItem("hanbok_filter") || "all";
+  let currentLang = sessionStorage.getItem("hanbok_lang") || "kr";
+
+  function applyFilter(id) {
+    chips.forEach((c) => c.setAttribute("aria-pressed", String(c.dataset.filter === id)));
+    let shown = 0;
+    cards.forEach(({ el, categories }) => {
+      const on = id === "all" || categories.includes(id);
+      el.hidden = !on;
+      if (on) shown++;
+    });
+    countEl.innerHTML = bi({ kr: `브랜드 ${shown}곳`, en: `${shown} brand${shown === 1 ? "" : "s"}` });
+  }
+
+  chips.forEach((c) => c.addEventListener("click", () => {
+    currentFilter = c.dataset.filter;
+    sessionStorage.setItem("hanbok_filter", currentFilter);
+    applyFilter(currentFilter);
+  }));
+
+  const langButtons = [...document.querySelectorAll(".lang button")];
+  function setLang(lang) {
+    currentLang = lang;
+    sessionStorage.setItem("hanbok_lang", lang);
+    document.body.classList.toggle("lang-kr", lang === "kr");
+    document.body.classList.toggle("lang-en", lang === "en");
+    document.documentElement.lang = lang === "kr" ? "ko" : "en";
+    document.getElementById("main-nav").setAttribute("aria-label", lang === "kr" ? "주요 메뉴" : "Main navigation");
+    document.getElementById("lang-group").setAttribute("aria-label", lang === "kr" ? "언어 선택" : "Language selector");
+    filtersEl.setAttribute("aria-label", lang === "kr" ? "카테고리 필터" : "Category filter");
+    langButtons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+    applyFilter(currentFilter);
+  }
+  langButtons.forEach((b) => b.addEventListener("click", () => setLang(b.dataset.lang)));
+
+  // Render Places
+  const SITE_LINK = { kr: "공식 사이트 열기", en: "Open official site" };
+  const placesAcc = document.getElementById("places-acc");
+  PLACES.forEach((g) => {
+    const d = document.createElement("details");
+    d.className = "acc-item";
+    d.open = !!g.open;
+    d.innerHTML = `
+      <summary>
+        <span>
+          <span class="acc-title">${bi(g.title)}</span>
+          <span class="acc-sub">${bi(g.sub)}</span>
+        </span>
+        <span class="acc-icon" aria-hidden="true"></span>
+      </summary>
+      <div class="acc-body">
+        ${g.items.map((it) => `
+          <div class="place">
+            <h3 class="place-name">${bi(it.name)}</h3>
+            <p>${bi(it.desc)}</p>
+            ${it.link ? `<a class="place-link" href="${it.link}" target="_blank" rel="noopener noreferrer">${bi(it.linkLabel || SITE_LINK)}</a>` : ""}
+          </div>`).join("")}
+      </div>`;
+    placesAcc.appendChild(d);
+  });
+
+  // Render Guide
+  const artImg = (key) => `<img src="${GUIDE_IMG[key].src}" alt="${GUIDE_IMG[key].alt}">`;
+  const guideGrid = document.getElementById("guide-grid");
+  GUIDE.forEach((g) => {
+    const el = document.createElement("article");
+    el.className = g.wide ? "g-card g-wide" : "g-card";
+    el.innerHTML = g.wide
+      ? `<div class="g-art" style="--tint:${g.tint};--accent:${g.accent}">${artImg(g.art)}</div>
+         <div>
+           <p class="g-label">${g.label}</p>
+           <h3 class="g-name">${bi(g.name)}</h3>
+           <p class="g-desc">${bi(g.desc)}</p>
+         </div>`
+      : `<div class="g-art" style="--tint:${g.tint};--accent:${g.accent}">${artImg(g.art)}</div>
+         <h3 class="g-name">${bi(g.name)}</h3>
+         <p class="g-desc">${bi(g.desc)}</p>`;
+    guideGrid.appendChild(el);
+  });
+
+  // Render Tips
+  const tipsEl = document.getElementById("tips");
+  TIPS.forEach((tip) => {
+    const el = document.createElement("div");
+    el.className = "tip";
+    el.innerHTML = `
+      <span class="tip-num">${tip.n}</span>
+      <div>
+        <p class="tip-t">${bi(tip.t)}</p>
+        <p class="tip-d">${bi(tip.d)}</p>
+      </div>`;
+    tipsEl.appendChild(el);
+  });
+
+  function renderBrands(brandList) {
+    listEl.innerHTML = "";
+    cards = [];
+    brandList.forEach((b) => {
+      const card = buildCard(b);
+      cards.push(card);
+      listEl.appendChild(card.el);
+    });
+    applyFilter(currentFilter);
+  }
+
+  const lb = document.getElementById("lightbox");
+  const lbFrame = document.getElementById("lb-frame");
+  const lbImg = document.getElementById("lb-img");
+  const lbSeason = document.getElementById("lb-season");
+  const lbNote = document.getElementById("lb-note");
+  const lbTags = document.getElementById("lb-tags");
+  const lbClose = document.getElementById("lb-close");
+  const biEsc = (p) => `<span class="k">${esc((p || {}).kr || "")}</span><span class="e">${esc((p || {}).en || (p || {}).kr || "")}</span>`;
+
+  function openLightbox(it) {
+    lbImg.src = it.img;
+    lbImg.alt = it.note.kr || "";
+    lbFrame.classList.toggle("is-sample", !!it.isSample);
+    lbSeason.innerHTML = metaHtml(it.num || "", it.brand || {}, it.season || {});
+    lbNote.innerHTML = biEsc(it.note);
+    const hasTags = !!(it.tags && (it.tags.kr || it.tags.en));
+    lbTags.hidden = !hasTags;
+    lbTags.innerHTML = hasTags ? biEsc(it.tags) : "";
+    lb.hidden = false;
+    document.body.style.overflow = "hidden";
+    lbClose.focus();
+  }
+  function closeLightbox() {
+    lb.hidden = true;
+    document.body.style.overflow = "";
+  }
+  lbClose.addEventListener("click", closeLightbox);
+  lb.addEventListener("click", (e) => { if (e.target === lb) closeLightbox(); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !lb.hidden) closeLightbox(); });
+
+  /* Lookbook meta line — "LOOK 01  #민주화한복 #봄" (brand & season as hashtags;
+     spaces are stripped inside a tag so EN names stay one tag: #MinjuhwaHanbok).
+     The raw sheet/CSV data stays plain (no #), only the display adds it. */
+  const hashtag = (v) => {
+    const s = String(v == null ? "" : v).replace(/\s+/g, "").replace(/^#+/, "");
+    return s ? `#${s}` : "";
+  };
+  const metaText = (num, brand, season, isEn) => {
+    const b = hashtag(isEn ? (brand.en || brand.kr) : brand.kr);
+    const s = hashtag(isEn ? (season.en || season.kr) : season.kr);
+    const tags = [b, s].filter(Boolean).join(" ");
+    const look = `LOOK ${num}`.trim();
+    return tags ? `${look}  ${tags}` : look;
+  };
+  const metaOneHtml = (text) => {
+    const m = String(text || "").match(/^(LOOK\s+\d+)\s*(.*)$/);
+    const look = esc(m ? m[1] : text);
+    const tags = (m ? m[2] : "").split(/\s+/).filter(Boolean).map((t) => `<span class="htag">${esc(t)}</span>`).join(" ");
+    return tags ? `<span class="meta-look">${look}</span>  ${tags}` : `<span class="meta-look">${look}</span>`;
+  };
+  const metaHtml = (num, brand, season) => {
+    const kr = metaText(num, brand, season, false);
+    const en = metaText(num, brand, season, true);
+    return `<span class="k">${metaOneHtml(kr)}</span><span class="e">${metaOneHtml(en)}</span>`;
+  };
+
+  function renderLooks(lookList) {
+    lookGridEl.innerHTML = "";
+    lookList.forEach((raw, i) => {
+      const num = String(i + 1).padStart(2, "0");
+      const brand = raw.brand || { kr: "", en: "" };
+      const season = raw.season || { kr: "", en: "" };
+      const tags = raw.tags || { kr: "", en: "" };
+      const note = raw.note || { kr: "", en: "" };
+      const metaKr = metaText(num, brand, season, false);
+      const metaEn = metaText(num, brand, season, true);
+      const it = { ...raw, brand, season, tags, note, num };
+      const card = document.createElement("button");
+      card.type = "button";
+      card.className = "polaroid";
+      card.setAttribute("aria-label", `${metaKr} — ${note.kr || "착샷"} 크게 보기`);
+      card.dataset.metaKr = metaKr;
+      card.dataset.metaEn = metaEn;
+      const sampleBadge = it.isSample ? `<span class="pol-sample-pill">${bi({ kr: "실제 착샷 자리", en: "Photo slot" })}</span>` : "";
+      const tagsHtml = (tags.kr || tags.en) ? `<p class="pol-tags">${biEsc(tags)}</p>` : "";
+      card.innerHTML = `
+        <div class="pol-frame${it.isSample ? " is-sample" : ""}">
+          <img src="${esc(it.img)}" alt="${esc(note.kr)}" loading="lazy">
+          ${sampleBadge}
+        </div>
+        <div>
+          <p class="pol-season">${metaHtml(num, brand, season)}</p>
+          <h3 class="pol-note">${biEsc(note)}</h3>
+          ${tagsHtml}
+        </div>`;
+      // If a sheet-supplied image URL cannot load (e.g. a relative assets/ path inside
+      // the standalone single file), fall back to the embedded DEFAULT_LOOKS image.
+      const img = card.querySelector("img");
+      img.addEventListener("error", () => {
+        const m = String(it.img || "").match(/look-0(\d)/i);
+        const fb = (m && DEFAULT_LOOKS[Number(m[1]) - 1]) || DEFAULT_LOOKS[i];
+        if (fb && fb.img && it.img !== fb.img && !img.dataset.fallback) {
+          img.dataset.fallback = "1";
+          it.img = fb.img;
+          img.src = fb.img;
+        }
+      });
+      card.addEventListener("click", () => openLightbox(it));
+      lookGridEl.appendChild(card);
+    });
+  }
+
+  // RFC4180 CSV parser & Google Drive share URL converter
+  function parseCSV(text) {
+    const rows = [];
+    let row = [], cell = "", inQuotes = false;
+    for (let i = 0; i < text.length; i++) {
+      const c = text[i], next = text[i + 1];
+      if (inQuotes) {
+        if (c === '"' && next === '"') { cell += '"'; i++; }
+        else if (c === '"') { inQuotes = false; }
+        else { cell += c; }
+      } else {
+        if (c === '"') { inQuotes = true; }
+        else if (c === ",") { row.push(cell.trim()); cell = ""; }
+        else if (c === "\n" || c === "\r") {
+          if (c === "\r" && next === "\n") i++;
+          row.push(cell.trim());
+          if (row.some((v) => v !== "")) rows.push(row);
+          row = []; cell = "";
+        } else { cell += c; }
+      }
+    }
+    if (cell !== "" || row.length) {
+      row.push(cell.trim());
+      if (row.some((v) => v !== "")) rows.push(row);
+    }
+    if (rows.length < 2) return [];
+    const headers = rows[0];
+    return rows.slice(1).map((r) => {
+      const obj = {};
+      headers.forEach((h, idx) => { obj[h.trim()] = (r[idx] || "").trim(); });
+      return obj;
+    });
+  }
+
+  function normalizeImgUrl(url) {
+    if (!url) return "";
+    const m = url.match(/drive\.google\.com\/file\/d\/([^/]+)/) || url.match(/[?&]id=([^&]+)/);
+    if (m && url.includes("drive.google.com")) {
+      return `https://drive.google.com/thumbnail?id=${m[1]}&sz=w1000`;
+    }
+    return url;
+  }
+
+  async function syncFromSheet() {
+    if (!SHEET_ID) return;
+    try {
+      const base = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=`;
+      const [bRes, lRes] = await Promise.all([
+        fetch(base + encodeURIComponent("BRANDS")),
+        fetch(base + encodeURIComponent("LOOKS"))
+      ]);
+      if (bRes.ok) {
+        const rows = parseCSV(await bRes.text());
+        if (rows.length) {
+          const mapped = rows.filter((r) => r.name).map((r) => {
+            const links = [];
+            const homeLabel = /smartstore\.naver\.com/i.test(r.home_url || "")
+              ? { kr: "스마트스토어", en: "Online store" } : LINK_HOME;
+            if (r.home_url) links.push({ label: homeLabel, url: r.home_url });
+            if (r.insta_url) links.push({ label: LINK_INSTA, url: r.insta_url, full: !r.home_url });
+            return {
+              categories: (r.categories || "everyday").split(",").map((s) => s.trim()).filter(Boolean),
+              worn: /^(true|y|yes|o|1)$/i.test(r.worn || ""),
+              limited: r.limited_kr ? { kr: r.limited_kr, en: r.limited_en || r.limited_kr } : null,
+              tint: r.tint || "#E3E8DF",
+              accent: r.accent || "#526752",
+              mark: { kr: r.mark_kr || r.name.slice(0, 2), en: r.mark_en || r.name.slice(0, 2).toUpperCase() },
+              name: r.name,
+              nameEn: r.name_en || null,
+              intro: { kr: r.intro_kr || "", en: r.intro_en || r.intro_kr || "" },
+              route: { kr: r.route_kr || "", en: r.route_en || r.route_kr || "" },
+              tags: { kr: r.tags_kr || "", en: r.tags_en || r.tags_kr || "" },
+              review: {
+                title: { kr: r.review_title_kr || "", en: r.review_title_en || r.review_title_kr || "" },
+                body: { kr: r.review_body_kr || "", en: r.review_body_en || r.review_body_kr || "" },
+                note: r.note_kr ? { kr: r.note_kr, en: r.note_en || r.note_kr } : null
+              },
+              memo: (r.memo_kr || r.memo_en) ? { kr: r.memo_kr || "", en: r.memo_en || r.memo_kr || "" } : null,
+              links
+            };
+          });
+          if (mapped.length) renderBrands(mapped);
+        }
+      }
+      if (lRes.ok) {
+        const rows = parseCSV(await lRes.text());
+        if (rows.length) {
+          const looks = rows.filter((r) => r.img_url).map((r) => ({
+            img: normalizeImgUrl(r.img_url),
+            isSample: false,
+            brand: { kr: r.brand_kr || "", en: r.brand_en || r.brand_kr || "" },
+            season: { kr: r.season_kr || "", en: r.season_en || r.season_kr || "" },
+            note: { kr: r.note_kr || "", en: r.note_en || r.note_kr || "" },
+            tags: { kr: r.tags_kr || "", en: r.tags_en || r.tags_kr || "" }
+          }));
+          if (looks.length) renderLooks(looks);
+        }
+      }
+    } catch (e) {
+      // Offline or sandbox preview: keep embedded default data
+    }
+  }
+
+  renderBrands(BRANDS);
+  renderLooks(DEFAULT_LOOKS);
+  setLang(currentLang);
+  syncFromSheet();
+  </script>
+</body>
+</html>
