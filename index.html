@@ -1287,7 +1287,7 @@
     });
 
     setFlipped(el, false);
-    return { el, categories: b.categories };
+    return { el, categories: b.categories, name: b.name, nameEn: b.nameEn || "" };
   }
 
   let currentFilter = sessionStorage.getItem("hanbok_filter") || "all";
@@ -1321,6 +1321,7 @@
     document.getElementById("lang-group").setAttribute("aria-label", lang === "kr" ? "언어 선택" : "Language selector");
     filtersEl.setAttribute("aria-label", lang === "kr" ? "카테고리 필터" : "Category filter");
     langButtons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+    sortCards();
     applyFilter(currentFilter);
   }
   langButtons.forEach((b) => b.addEventListener("click", () => setLang(b.dataset.lang)));
@@ -1384,6 +1385,22 @@
     tipsEl.appendChild(el);
   });
 
+  /* Brand card order: KR = 가나다순 (ko-KR collation on name_kr), EN = A–Z (en collation on name_en, falling back to name_kr).
+     Runs on every render and whenever the KR/EN toggle changes, so rows added to the sheet sort themselves. */
+  function sortCards() {
+    if (!cards.length) return;
+    const locale = currentLang === "kr" ? "ko-KR" : "en";
+    const opts = currentLang === "kr"
+      ? { sensitivity: "base" }
+      : { sensitivity: "base", numeric: true };
+    const key = (c) => currentLang === "kr" ? (c.name || "") : (c.nameEn || c.name || "");
+    cards = cards
+      .map((c, i) => ({ c, i }))
+      .sort((a, b) => key(a.c).localeCompare(key(b.c), locale, opts) || a.i - b.i)
+      .map(({ c }) => c);
+    cards.forEach(({ el }) => listEl.appendChild(el));
+  }
+
   function renderBrands(brandList) {
     listEl.innerHTML = "";
     cards = [];
@@ -1392,6 +1409,7 @@
       cards.push(card);
       listEl.appendChild(card.el);
     });
+    sortCards();
     applyFilter(currentFilter);
   }
 
