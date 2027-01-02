@@ -21,4 +21,4 @@
 
 ## 문의·운영
 
-문의: 솔피(SOLPI) · 인스타그램 [@petal.blade](https://instagram.com/petal.blade)
+문의: 솔피(SOLPI) · 인스타그램 [@petal.blade_](https://instagram.com/petal.blade_)
